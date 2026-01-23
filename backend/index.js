@@ -2,6 +2,9 @@
 import express, { json } from 'express';
 const app = express();
 app.use(json());
+import cors from 'cors'
+app.use(cors())
+
 
 let users = [];
 let restaurants = [

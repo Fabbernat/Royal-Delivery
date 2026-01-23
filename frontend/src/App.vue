@@ -1,5 +1,26 @@
 <script>
   import "./styles/app.css"
+
+  function getLocation() {
+      if (!navigator.geolocation) {
+        document.getElementById("output").textContent =
+          "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          document.getElementById("output").textContent =
+            `Latitude: ${position.coords.latitude}\n` +
+            `Longitude: ${position.coords.longitude}\n` +
+            `Accuracy: ${position.coords.accuracy} meters`;
+        },
+        (error) => {
+          document.getElementById("output").textContent =
+            `Error: ${error.message}`;
+        }
+      );
+    }
 </script>
 
 <template>
@@ -50,4 +71,7 @@
       </div>
     </main>
   </div>
+
+  <div id="output" class="location-output"></div>
+  <button @click="getLocation" class="location-button">Get Location</button>
 </template>
